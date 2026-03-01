@@ -1,5 +1,5 @@
 from gen_classes import ChoiceInner
-from gen_functions import repeat_function_arg
+from gen_functions import repeat_function
 from flashcard_classes import User
 from flashcard_functions import input_new_user, learning
 
@@ -67,7 +67,7 @@ def inner_menu_func(login_data):
     
     # 4. learning
     elif user_choice == ChoiceInner.learning:
-        repeat_function_arg(learning, 'Do you want to continue learning?', login_data)
+        repeat_function(learning, 'Do you want to continue learning?', login_data)
         return False      
 
     # 5. go back to main menu
@@ -76,5 +76,5 @@ def inner_menu_func(login_data):
     
     # 99. testing mode
     elif user_choice == 99:
-        repeat_function_arg(learning, 'Do you?', login_data, login_data['new_flash_amount'], True)
+        repeat_function(learning, 'Do you?', login_data, login_data['new_flash_amount'], True)
         return False        
